@@ -1,0 +1,762 @@
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        align-items: center;
+        padding: 16px;
+        margin-bottom: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-header {
+        margin-bottom: 0;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex: 1;
+        gap: 4px;
+        margin: 0 16px;
+    }
+
+    .nav-item {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .nav-icon {
+        font-size: 16px;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .nav-item.active .nav-label {
+        display: inline;
+    }
+
+    .sidebar-footer {
+        padding-top: 0;
+        border-top: none;
+        margin-left: auto;
+    }
+
+    .logout-btn {
+        width: auto;
+        padding: 8px 12px;
+    }
+
+    .logout-btn .nav-label {
+        display: none;
+    }
+
+    .main-content {
+        grid-column: 1;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .top-bar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .top-bar-left {
+        order: 1;
+        width: 100%;
+    }
+
+    .top-bar-center {
+        order: 3;
+        width: 100%;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .top-bar-right {
+        order: 2;
+    }
+
+    .content-area {
+        padding: 16px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-header h1 {
+        font-size: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .movie-card-poster {
+        height: 200px;
+    }
+
+    .movies-table-header,
+    .movie-row {
+        grid-template-columns: 50px 1.5fr 1fr 1fr 60px;
+        gap: 12px;
+    }
+
+    .show-item {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .show-movie-name {
+        font-size: 14px;
+    }
+
+    .show-details {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .show-time {
+        order: -1;
+    }
+
+    .scheduler-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .scheduler-actions {
+        width: 100%;
+    }
+
+    .shows-header,
+    .show-entry {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .show-entry-actions {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .timeline-table {
+        grid-template-columns: 120px repeat(auto-fit, minmax(100px, 1fr));
+    }
+
+    .timeline-row {
+        min-height: 100px;
+    }
+
+    .timeline-row-label {
+        width: 120px;
+        padding: 12px;
+    }
+
+    .row-label-name {
+        font-size: 12px;
+    }
+
+    .row-label-capacity {
+        font-size: 10px;
+    }
+
+    .timeline-hour-cell {
+        min-height: 80px;
+    }
+
+    .timeline-show {
+        padding: 4px;
+        font-size: 9px;
+    }
+
+    .show-info-panel {
+        width: 280px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-table-header,
+    .analytics-table-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-form {
+        grid-template-columns: 1fr;
+    }
+
+    .add-show-form {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-width: 500px;
+    }
+
+    .modal-body {
+        max-height: calc(90vh - 140px);
+    }
+
+    .notifications-panel {
+        width: calc(100vw - 32px);
+        max-width: 300px;
+        right: 16px;
+    }
+
+    .toast-container {
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .toast {
+        min-width: 280px;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    .sidebar {
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .sidebar-header {
+        width: 100%;
+    }
+
+    .logo {
+        width: 100%;
+    }
+
+    .logo-text {
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .logo-primary {
+        font-size: 16px;
+    }
+
+    .logo-secondary {
+        font-size: 11px;
+    }
+
+    .sidebar-nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        margin: 0;
+    }
+
+    .nav-item {
+        flex: 0 0 calc(50% - 4px);
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .sidebar-footer {
+        width: 100%;
+    }
+
+    .logout-btn {
+        width: 100%;
+    }
+
+    .top-bar {
+        padding: 12px 8px;
+        gap: 8px;
+    }
+
+    .current-date {
+        font-size: 12px;
+    }
+
+    .clock {
+        font-size: 14px;
+    }
+
+    .search-box {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .top-bar-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .content-area {
+        padding: 12px;
+    }
+
+    .section-header {
+        margin-bottom: 16px;
+    }
+
+    .section-header h1 {
+        font-size: 18px;
+    }
+
+    .section-header p {
+        font-size: 12px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .stat-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .btn-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .movie-card-poster {
+        height: 150px;
+    }
+
+    .movie-card-content {
+        padding: 12px;
+    }
+
+    .movies-table-header,
+    .movie-row {
+        grid-template-columns: 40px 1fr 60px;
+        gap: 8px;
+    }
+
+    .movie-info {
+        gap: 2px;
+    }
+
+    .movie-name {
+        font-size: 13px;
+    }
+
+    .movie-meta {
+        font-size: 10px;
+    }
+
+    .movie-actions {
+        gap: 4px;
+    }
+
+    .action-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    .show-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .show-time {
+        font-size: 16px;
+    }
+
+    .show-movie-name {
+        font-size: 13px;
+    }
+
+    .show-screen {
+        font-size: 11px;
+    }
+
+    .occupancy-bar {
+        margin-bottom: 4px;
+    }
+
+    .occupancy-text {
+        font-size: 11px;
+    }
+
+    .scheduler-controls {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .shows-header,
+    .show-entry {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .timeline-table {
+        grid-template-columns: 100px repeat(auto-fit, minmax(80px, 1fr));
+    }
+
+    .timeline-row {
+        min-height: 80px;
+    }
+
+    .timeline-row-label {
+        width: 100px;
+        padding: 8px;
+    }
+
+    .row-label-name {
+        font-size: 11px;
+    }
+
+    .row-label-capacity {
+        font-size: 9px;
+    }
+
+    .timeline-hour-cell {
+        min-height: 60px;
+        padding: 2px;
+    }
+
+    .timeline-show {
+        padding: 3px;
+        font-size: 8px;
+    }
+
+    .show-resize-handle {
+        width: 2px;
+    }
+
+    .show-info-panel {
+        width: 100%;
+        max-width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-card {
+        padding: 16px;
+    }
+
+    .analytics-card-value {
+        font-size: 22px;
+    }
+
+    .analytics-summary {
+        gap: 12px;
+    }
+
+    .analytics-table-header,
+    .analytics-table-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .table-cell-numeric {
+        text-align: left;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-control {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .movie-form {
+        grid-template-columns: 1fr;
+    }
+
+    .add-show-form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .modal {
+        width: 100%;
+        height: 100%;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        border-radius: 16px 16px 0 0;
+        max-height: 90vh;
+    }
+
+    .modal-body {
+        max-height: calc(90vh - 120px);
+        padding: 16px;
+    }
+
+    .modal-header,
+    .modal-footer {
+        padding: 16px;
+    }
+
+    .modal-header h2 {
+        font-size: 18px;
+    }
+
+    .modal-close {
+        width: 28px;
+        height: 28px;
+        font-size: 20px;
+    }
+
+    .notifications-panel {
+        width: calc(100vw - 16px);
+        max-width: 100%;
+        max-height: 400px;
+    }
+
+    .toast-container {
+        bottom: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+    }
+
+    .toast {
+        width: 100%;
+        min-width: auto;
+        padding: 12px 16px;
+    }
+
+    .empty-slots-panel {
+        padding: 16px;
+    }
+
+    .empty-slot-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .empty-slot-action {
+        width: 100%;
+    }
+
+    .quick-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .quick-stat-value {
+        font-size: 20px;
+    }
+
+    .quick-stat-label {
+        font-size: 10px;
+    }
+
+    .filter-panel {
+        padding: 12px;
+    }
+
+    .filter-group {
+        grid-template-columns: 1fr;
+    }
+
+    .sort-controls {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sort-btn {
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .bulk-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .bulk-count {
+        width: 100%;
+    }
+
+    .bulk-action-btns {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .bulk-action-btns .btn {
+        flex: 1;
+    }
+}
+
+/* Ultra Mobile (320px and below) */
+@media (max-width: 320px) {
+    .logo-primary {
+        font-size: 14px;
+    }
+
+    .sidebar-nav {
+        gap: 2px;
+    }
+
+    .nav-item {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .section-header h1 {
+        font-size: 16px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+
+    .movies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-card-poster {
+        height: 180px;
+    }
+
+    .timeline-table {
+        grid-template-columns: 80px repeat(auto-fit, minmax(70px, 1fr));
+    }
+
+    .form-control {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .btn {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .top-bar,
+    .sidebar-footer,
+    .notifications-panel,
+    .toast-container {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0;
+        height: auto;
+    }
+
+    .content-area {
+        padding: 0;
+        background: white;
+        color: black;
+    }
+
+    .section-content {
+        display: block !important;
+        page-break-after: always;
+    }
+
+    .card,
+    .analytics-card,
+    .movies-table {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+
+    .btn,
+    .action-btn,
+    .modal-overlay {
+        display: none !important;
+    }
+
+    .show-item,
+    .movie-row,
+    .analytics-table-row {
+        page-break-inside: avoid;
+    }
+}

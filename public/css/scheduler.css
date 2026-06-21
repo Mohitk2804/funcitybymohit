@@ -1,0 +1,503 @@
+/* Scheduler Controls */
+.scheduler-controls {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(15, 22, 33, 0.5) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    align-items: end;
+    position: relative;
+}
+
+.scheduler-controls::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.control-select,
+.control-input {
+    padding: 12px 14px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    color: var(--text-primary);
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.control-select:focus,
+.control-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.15);
+    background-color: rgba(0, 217, 255, 0.03);
+}
+
+.scheduler-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* Show List */
+.shows-management {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(15, 22, 33, 0.5) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+}
+
+.shows-management::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+}
+
+.shows-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 150px 150px 80px;
+    gap: 16px;
+    padding: 18px 16px;
+    background: linear-gradient(135deg, rgba(26, 32, 44, 0.8) 0%, rgba(20, 24, 41, 0.6) 100%);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.shows-body {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.show-entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 150px 150px 80px;
+    gap: 16px;
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: var(--transition);
+    position: relative;
+}
+
+.show-entry::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(0, 217, 255, 0.2), transparent);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.show-entry:hover {
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.08) 0%, rgba(99, 102, 241, 0.04) 100%);
+    border-bottom-color: var(--primary);
+}
+
+.show-entry:hover::before {
+    opacity: 1;
+}
+
+.show-entry:last-child {
+    border-bottom: none;
+}
+
+.show-movie {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.show-movie-meta {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.show-screen {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.show-time-range {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.show-occupancy-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.occupancy-meter {
+    width: 100%;
+    height: 6px;
+    background-color: var(--bg-tertiary);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.occupancy-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    transition: var(--transition);
+}
+
+.occupancy-percent {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 35px;
+    text-align: right;
+}
+
+.show-conflict {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background-color: rgba(239, 68, 68, 0.1);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.show-status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.show-status-indicator.success {
+    background-color: var(--success);
+}
+
+.show-status-indicator.warning {
+    background-color: var(--warning);
+}
+
+.show-status-indicator.danger {
+    background-color: var(--danger);
+}
+
+.show-entry-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+/* Add Show Form */
+.add-show-form {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-field-input,
+.form-field-select {
+    padding: 10px 12px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form-field-input:focus,
+.form-field-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+/* Conflict Detection */
+.conflict-alert {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.conflict-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    color: var(--danger);
+}
+
+.conflict-content {
+    flex: 1;
+}
+
+.conflict-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.conflict-item {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.conflict-item:last-child {
+    margin-bottom: 0;
+}
+
+.suggested-slot {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.suggested-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--success);
+    margin-bottom: 6px;
+}
+
+.suggested-time {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Auto Schedule Modal */
+.auto-schedule-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-section {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.form-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-row.full {
+    grid-template-columns: 1fr;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.checkbox-item label {
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Schedule Summary */
+.schedule-summary {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.summary-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.summary-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Empty Slots Finder */
+.empty-slots-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.empty-slots-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.empty-slots-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.empty-slots-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-slot-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-xs);
+    border-left: 3px solid var(--success);
+}
+
+.empty-slot-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.empty-slot-screen {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.empty-slot-time {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.empty-slot-duration {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.empty-slot-action {
+    padding: 6px 12px;
+    background-color: var(--success);
+    color: white;
+    border: none;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.empty-slot-action:hover {
+    background-color: var(--success-hover);
+}
